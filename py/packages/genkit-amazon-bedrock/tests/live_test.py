@@ -14,7 +14,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-"""Live Bedrock tests, mirroring the Go plugin's live matrix.
+"""Live Bedrock tests.
 
 Opt-in: set ``BEDROCK_LIVE_TESTS=1`` plus working AWS credentials and a
 region (``AWS_REGION`` or ``~/.aws/config``). These call real models and
@@ -187,7 +187,7 @@ async def test_claude_reasoning_signature_round_trip() -> None:
     # Bedrock requires budget_tokens >= 1024 and maxTokens above it; thinking
     # requests reject custom temperature, so none is set.
     config = BedrockConfig(
-        max_tokens=4096,
+        max_output_tokens=4096,
         additional_model_request_fields={'thinking': {'type': 'enabled', 'budget_tokens': 1024}},
     )
     request = text_request('What is 17 * 23? Think it through.', config=config)
@@ -255,7 +255,7 @@ async def test_deepseek_reasoning_stream() -> None:
 
 async def test_deepseek_reasoning_sync_and_round_trip() -> None:
     model = make_model(DEEPSEEK)
-    config = BedrockConfig(max_tokens=2048)
+    config = BedrockConfig(max_output_tokens=2048)
     request = text_request('What is 17 * 23? Think it through.', config=config)
     response = await model.generate(request)
 
